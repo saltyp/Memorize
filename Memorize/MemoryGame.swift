@@ -1,0 +1,34 @@
+//
+//  MemoryGame.swift
+//  Memorize
+//
+//  Created by TrishDan on 6/2/21.
+//  Copyright © 2021 DTM. All rights reserved.
+//
+
+import Foundation
+
+struct MemoryGame<CardContent> {
+    var cards: Array<Card>
+    
+    func choose(card:Card) {
+        print("card chosen: \(card)")
+    }
+    
+    init(numberOfPairsOfCards: Int, cardContentFactory: (Int) -> CardContent) {
+        cards = Array<Card>()
+        for pairIndex in 0..<numberOfPairsOfCards{
+            let content = cardContentFactory(pairIndex)
+            cards.append(Card(content: content, id: 2*pairIndex))
+            cards.append(Card(content: content, id: 2*pairIndex+1))
+        }
+        
+    }
+    
+    struct Card: Identifiable { //including Indentifiable protocol
+        var isFaceUp: Bool = true // initializing
+        var isMatched: Bool = false
+        var content: CardContent
+        var id: Int //to ensure identifiability
+    }
+}

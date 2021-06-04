@@ -1,0 +1,35 @@
+//
+//  EmojiMemoryGame.swift
+//  Memorize
+//
+//  Created by TrishDan on 6/2/21.
+//  Copyright © 2021 DTM. All rights reserved.
+//
+// the ViewModel for the MemoryGame
+
+import Foundation
+
+
+class EmojiMemoryGame {
+    private var model: MemoryGame<String> = EmojiMemoryGame.createMemoryGame()
+    
+    // static func as used by initializer
+    static func createMemoryGame() -> MemoryGame<String> {
+        let emojis: Array<String> = ["👻","🎃","🕷"]
+        return MemoryGame<String>(numberOfPairsOfCards: emojis.count) {pairIndex in
+            return emojis[pairIndex]
+        }
+    }
+        
+    // MARK: - Access to Model
+    var cards: Array<MemoryGame<String>.Card> {
+        model.cards
+    }
+    
+    // MARK: - Intent(s)
+    func choose(card: MemoryGame<String>.Card) {
+        model.choose(card:card)
+    }
+    
+    
+}

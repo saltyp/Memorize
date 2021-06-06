@@ -22,7 +22,7 @@ struct MemoryGame<CardContent> {
             cards.append(Card(content: content, id: 2*pairIndex))
             cards.append(Card(content: content, id: 2*pairIndex+1))
         }
-        
+        cards.shuffle()
     }
     
     struct Card: Identifiable { //including Indentifiable protocol

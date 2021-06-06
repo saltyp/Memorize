@@ -20,7 +20,8 @@ struct ContentView: View {
         }
         .padding()
         .foregroundColor(Color.orange)
-        .font(Font.largeTitle)
+        .font(viewModel.cards.count == 5 ? Font.title : Font.largeTitle)
+//        .aspectRatio(0.67, contentMode: .fit)
     }
 }
 
@@ -31,11 +32,11 @@ struct CardView : View {
     var body: some View {
         ZStack {
             if card.isFaceUp {
-                RoundedRectangle(cornerRadius: 10.0).fill(Color.white)
-                RoundedRectangle(cornerRadius: 10.0).stroke(lineWidth: 3)
+                RoundedRectangle(cornerRadius: 10.0).fill(Color.white).aspectRatio(0.67, contentMode: .fit)
+                RoundedRectangle(cornerRadius: 10.0).stroke(lineWidth: 3).aspectRatio(0.67, contentMode: .fit)
                 Text(card.content)
             } else {
-                RoundedRectangle(cornerRadius: 10.0).fill()
+                RoundedRectangle(cornerRadius: 10.0).fill().aspectRatio(0.67, contentMode: .fit)
             }
         }
     }

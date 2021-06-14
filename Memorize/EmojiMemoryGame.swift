@@ -7,11 +7,12 @@
 //
 // the ViewModel for the MemoryGame
 
-import Foundation
+import SwiftUI
 
 
-class EmojiMemoryGame {
-    private var model: MemoryGame<String> = EmojiMemoryGame.createMemoryGame()
+class EmojiMemoryGame: ObservableObject {
+    // add Property wrapper @Published around `model` so that will emit ObjectWillSend everytime model changes
+    @Published private var model: MemoryGame<String> = EmojiMemoryGame.createMemoryGame()
     
     // static func as used by initializer
     static func createMemoryGame() -> MemoryGame<String> {
@@ -21,7 +22,7 @@ class EmojiMemoryGame {
             return emojis[pairIndex]
         }
     }
-        
+    
     // MARK: - Access to Model
     var cards: Array<MemoryGame<String>.Card> {
         model.cards
@@ -29,8 +30,7 @@ class EmojiMemoryGame {
     
     // MARK: - Intent(s)
     func choose(card: MemoryGame<String>.Card) {
+        objectWillChange.send()
         model.choose(card:card)
     }
-    
-    
 }

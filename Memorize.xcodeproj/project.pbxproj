@@ -9,21 +9,25 @@
 /* Begin PBXBuildFile section */
 		0D00A46D26668A9D008A69DA /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D00A46C26668A9D008A69DA /* AppDelegate.swift */; };
 		0D00A46F26668A9D008A69DA /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D00A46E26668A9D008A69DA /* SceneDelegate.swift */; };
-		0D00A47126668A9D008A69DA /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D00A47026668A9D008A69DA /* ContentView.swift */; };
+		0D00A47126668A9D008A69DA /* EmojiMemorygameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D00A47026668A9D008A69DA /* EmojiMemorygameView.swift */; };
 		0D00A47326668A9E008A69DA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0D00A47226668A9E008A69DA /* Assets.xcassets */; };
 		0D00A47626668A9E008A69DA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0D00A47526668A9E008A69DA /* Preview Assets.xcassets */; };
 		0D00A47926668A9E008A69DA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0D00A47726668A9E008A69DA /* LaunchScreen.storyboard */; };
+		0D00A4812667BCCD008A69DA /* MemoryGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D00A4802667BCCD008A69DA /* MemoryGame.swift */; };
+		0D00A4832667BFF1008A69DA /* EmojiMemoryGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D00A4822667BFF1008A69DA /* EmojiMemoryGame.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0D00A46926668A9D008A69DA /* Memorize.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Memorize.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0D00A46C26668A9D008A69DA /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		0D00A46E26668A9D008A69DA /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		0D00A47026668A9D008A69DA /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		0D00A47026668A9D008A69DA /* EmojiMemorygameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiMemorygameView.swift; sourceTree = "<group>"; };
 		0D00A47226668A9E008A69DA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0D00A47526668A9E008A69DA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		0D00A47826668A9E008A69DA /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		0D00A47A26668A9E008A69DA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0D00A4802667BCCD008A69DA /* MemoryGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryGame.swift; sourceTree = "<group>"; };
+		0D00A4822667BFF1008A69DA /* EmojiMemoryGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiMemoryGame.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,7 +62,9 @@
 			children = (
 				0D00A46C26668A9D008A69DA /* AppDelegate.swift */,
 				0D00A46E26668A9D008A69DA /* SceneDelegate.swift */,
-				0D00A47026668A9D008A69DA /* ContentView.swift */,
+				0D00A47026668A9D008A69DA /* EmojiMemorygameView.swift */,
+				0D00A4802667BCCD008A69DA /* MemoryGame.swift */,
+				0D00A4822667BFF1008A69DA /* EmojiMemoryGame.swift */,
 				0D00A47226668A9E008A69DA /* Assets.xcassets */,
 				0D00A47726668A9E008A69DA /* LaunchScreen.storyboard */,
 				0D00A47A26668A9E008A69DA /* Info.plist */,
@@ -148,7 +154,9 @@
 			files = (
 				0D00A46D26668A9D008A69DA /* AppDelegate.swift in Sources */,
 				0D00A46F26668A9D008A69DA /* SceneDelegate.swift in Sources */,
-				0D00A47126668A9D008A69DA /* ContentView.swift in Sources */,
+				0D00A4812667BCCD008A69DA /* MemoryGame.swift in Sources */,
+				0D00A47126668A9D008A69DA /* EmojiMemorygameView.swift in Sources */,
+				0D00A4832667BFF1008A69DA /* EmojiMemoryGame.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

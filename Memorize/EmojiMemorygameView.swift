@@ -11,15 +11,15 @@ import SwiftUI
 struct EmojiMemorygameView: View {
     // property wrapper @ObservedObject is counterpart to @Published to redraw everytime ObservableObject changes [& is published]
     @ObservedObject var viewModel: EmojiMemoryGame
+    
     var body: some View {
-        HStack {
-            ForEach(viewModel.cards) {acard in
+        MyGrid(viewModel.cards) {acard in
                 CardView(card: acard).onTapGesture {
-                    self.viewModel.choose(card: acard)
+                self.viewModel.choose(card: acard)
                 }
+            .padding(4)
             }
-        }
-        .padding()
+        .padding(2)
         .foregroundColor(Color.orange)
 //        .aspectRatio(0.67, contentMode: .fit)
     }

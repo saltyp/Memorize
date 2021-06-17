@@ -14,18 +14,9 @@ struct MemoryGame<CardContent> {
     mutating func choose(card:Card) {
         // L3 : variables into functions are passed-by-value & so can't change property;
         // need to let Swift know that func changing struct with `mutating`
-        let chosenIndex: Int = self.index(of: card)
+        let chosenIndex: Int = cards.firstIndex(matching: card)
         self.cards[chosenIndex].isFaceUp = !self.cards[chosenIndex].isFaceUp
         print("card chosen: \(card)")
-    }
-    
-    func index(of card: Card) -> Int {
-        for index in 0..<self.cards.count {
-            if self.cards[index].id == card.id {
-                return index
-            }
-        }
-        return 0  // TODO: bogus !
     }
     
     init(numberOfPairsOfCards: Int, cardContentFactory: (Int) -> CardContent) {

@@ -17,11 +17,10 @@ struct EmojiMemorygameView: View {
                 CardView(card: acard).onTapGesture {
                 self.viewModel.choose(card: acard)
                 }
-            .padding(4)
+            .padding() // padding of cards
             }
-        .padding(2)
-        .foregroundColor(Color.orange)
-//        .aspectRatio(0.67, contentMode: .fit)
+            .padding() // spacing between content & grid frame
+            .foregroundColor(Color.orange)
     }
 }
 
@@ -42,7 +41,10 @@ struct CardView : View {
                 RoundedRectangle(cornerRadius: self.cornerRadius).stroke(lineWidth: self.edgeLineWidth).aspectRatio(self.myAspectRatio, contentMode: .fit)
                 Text(self.card.content)
             } else {
-                RoundedRectangle(cornerRadius: self.cornerRadius).fill().aspectRatio(self.myAspectRatio, contentMode: .fit)
+                if !self.card.isMatched {
+                    RoundedRectangle(cornerRadius: self.cornerRadius).fill().aspectRatio(self.myAspectRatio, contentMode: .fit)
+                }
+                
             }
         }
         .font(Font.system(size: fontSize(for: size)))

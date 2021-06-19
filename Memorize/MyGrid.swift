@@ -13,7 +13,7 @@ struct MyGrid<Item, ItemView>: View where Item: Identifiable, ItemView: View {
     var items: [Item]
     var viewForItem: (Item) -> ItemView
     
-    // @escaping as the closure function will be used later after initializer is done, so this allows this fxn to be ref-type now
+    // @escaping as the closure function will be used later after initializer is done, so this allows this fxn to be ref-type (ie in heap now
     init(_ items: [Item], viewForItem: @escaping (Item) -> ItemView) {
         self.items = items
         self.viewForItem = viewForItem

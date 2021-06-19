@@ -17,7 +17,7 @@ struct EmojiMemorygameView: View {
                 CardView(card: acard).onTapGesture {
                 self.viewModel.choose(card: acard)
                 }
-            .padding() // padding of cards
+            .padding() // padding of cards within grid ?
             }
             .padding() // spacing between content & grid frame
             .foregroundColor(Color.orange)
@@ -26,8 +26,7 @@ struct EmojiMemorygameView: View {
 
 
 struct CardView : View {
-    var card: MemoryGame<String>.Card
-    
+    var card: MemoryGame<String>.Card    
     var body: some View {
         GeometryReader {geometry in
             self.body(for: geometry.size)

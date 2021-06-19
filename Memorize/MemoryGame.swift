@@ -11,36 +11,23 @@ import Foundation
 struct MemoryGame<CardContent> where CardContent: Equatable{
     var cards: Array<Card>
     var indexOfTheOneAndOnlyFaceUpCard: Int? {
-        get {
-            var faceUpCardIndices = [Int]()
-            for index in cards.indices {
-                if cards[index].isFaceUp {
-                    faceUpCardIndices.append(index)
-                }
-            }
-            if faceUpCardIndices.count == 1 {
-                return faceUpCardIndices.first
-            } else {
-                return nil
-            }
-        }
+        get { return cards.indices.filter { cards[$0].isFaceUp }.only
+}
         set {
             for index in cards.indices {
-                if index == newValue { //newValue synctatic sugar in set method
-                    cards[index].isFaceUp = true
-                } else {
-                    cards[index].isFaceUp = false
-                }
+                cards[index].isFaceUp = index == newValue //newValue synctatic sugar in set method
             }
         }
     }
     
+    // L3 : variables into functions are passed-by-value & so can't change property;
+    // need to let Swift know that func changing struct with `mutating`
     mutating func choose(card:Card) {
         print("card chosen: \(card)")
-        // L3 : variables into functions are passed-by-value & so can't change property;
-        // need to let Swift know that func changing struct with `mutating`
         if let chosenIndex: Int = cards.firstIndex(matching: card), !cards[chosenIndex].isFaceUp, !cards[chosenIndex].isMatched {
+            // if only one faceup card, then check for match; otherwise (eg 2 cards) make chosen card the only face up card
             if let potentialMatchIndex = indexOfTheOneAndOnlyFaceUpCard {
+                // if content is same, both cards are matched, else set new card to be the faceUp card
                 if cards[chosenIndex].content == cards[potentialMatchIndex].content {
                     cards[chosenIndex].isMatched = true
                     cards[potentialMatchIndex].isMatched = true

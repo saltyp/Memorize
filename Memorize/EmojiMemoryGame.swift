@@ -16,10 +16,12 @@ class EmojiMemoryGame: ObservableObject {
     
     // static func as used by initializer
     static func createMemoryGame() -> MemoryGame<String> {
-        var emojis: Array<String> = ["👻","🎃","🕷","🙀","👹","🤪","🕸","😱","🤡","💀","😺","🚀","🦊","🍄","🌙"]
-        emojis.shuffle()
+//        var emojis: Array<String> = ["👻","🎃","🕷","🙀","👹","🤪","🕸","😱","🤡","💀","😺","🚀","🦊","🍄","🌙"]
+        let theme: Theme = themeChoose()
+        let emojis: Array<String> = theme.emojis()
+//        emojis.shuffle()
 //        return MemoryGame<String>(numberOfPairsOfCards: Int.random(in: 2...5)) {pairIndex in
-        return MemoryGame<String>(numberOfPairsOfCards: 3) {pairIndex in
+        return MemoryGame<String>(numberOfPairsOfCards: emojis.count) {pairIndex in
             return emojis[pairIndex]
         }
     }
@@ -33,6 +35,11 @@ class EmojiMemoryGame: ObservableObject {
     func choose(card: MemoryGame<String>.Card) {
         objectWillChange.send()
         model.choose(card:card)
+    }
+    
+    static func themeChoose()-> Theme {
+        let chosenTheme = Theme.summer
+        return chosenTheme
     }
 }
 

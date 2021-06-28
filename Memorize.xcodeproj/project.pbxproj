@@ -19,6 +19,7 @@
 		0D96C3702677ECF500FF6374 /* GridLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D96C36F2677ECF400FF6374 /* GridLayout.swift */; };
 		0D96C372267BA3A800FF6374 /* Array+Identifiable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D96C371267BA3A800FF6374 /* Array+Identifiable.swift */; };
 		0D96C374267BCD9F00FF6374 /* Array+Only.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D96C373267BCD9F00FF6374 /* Array+Only.swift */; };
+		0D96C376267E861900FF6374 /* Themes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D96C375267E861900FF6374 /* Themes.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,6 +37,7 @@
 		0D96C36F2677ECF400FF6374 /* GridLayout.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GridLayout.swift; sourceTree = "<group>"; };
 		0D96C371267BA3A800FF6374 /* Array+Identifiable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array+Identifiable.swift"; sourceTree = "<group>"; };
 		0D96C373267BCD9F00FF6374 /* Array+Only.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array+Only.swift"; sourceTree = "<group>"; };
+		0D96C375267E861900FF6374 /* Themes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Themes.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -71,6 +73,7 @@
 				0D96C373267BCD9F00FF6374 /* Array+Only.swift */,
 				0D00A46C26668A9D008A69DA /* AppDelegate.swift */,
 				0D00A46E26668A9D008A69DA /* SceneDelegate.swift */,
+				0D96C375267E861900FF6374 /* Themes.swift */,
 				0D00A47026668A9D008A69DA /* EmojiMemorygameView.swift */,
 				0D96C36D2677E2CC00FF6374 /* MyGrid.swift */,
 				0D96C371267BA3A800FF6374 /* Array+Identifiable.swift */,
@@ -167,6 +170,7 @@
 				0D00A46D26668A9D008A69DA /* AppDelegate.swift in Sources */,
 				0D00A46F26668A9D008A69DA /* SceneDelegate.swift in Sources */,
 				0D00A4812667BCCD008A69DA /* MemoryGame.swift in Sources */,
+				0D96C376267E861900FF6374 /* Themes.swift in Sources */,
 				0D96C374267BCD9F00FF6374 /* Array+Only.swift in Sources */,
 				0D96C36E2677E2CC00FF6374 /* MyGrid.swift in Sources */,
 				0D00A47126668A9D008A69DA /* EmojiMemorygameView.swift in Sources */,

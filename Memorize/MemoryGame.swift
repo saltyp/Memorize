@@ -12,7 +12,7 @@ struct MemoryGame<CardContent> where CardContent: Equatable{
     var cards: Array<Card>
     var indexOfTheOneAndOnlyFaceUpCard: Int? {
         get { return cards.indices.filter { cards[$0].isFaceUp }.only
-}
+        }
         set {
             for index in cards.indices {
                 cards[index].isFaceUp = index == newValue //newValue synctatic sugar in set method

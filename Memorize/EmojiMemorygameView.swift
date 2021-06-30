@@ -17,16 +17,19 @@ struct EmojiMemorygameView: View {
                 CardView(card: acard).onTapGesture {
                 self.viewModel.choose(card: acard)
                 }
-            .padding() // padding of cards within grid ?
+                .padding(self.intercardPadding) // padding of cards within grid ?
             }
             .padding() // spacing between content & grid frame
             .foregroundColor(Color.orange)
     }
+    
+    //MARK: -Drawing Constants
+    let intercardPadding: CGFloat = 7.0
 }
 
 
 struct CardView : View {
-    var card: MemoryGame<String>.Card    
+    var card: MemoryGame<String>.Card
     var body: some View {
         GeometryReader {geometry in
             self.body(for: geometry.size)
@@ -36,14 +39,13 @@ struct CardView : View {
     func body(for size: CGSize) -> some View {
         ZStack {
             if self.card.isFaceUp {
-                RoundedRectangle(cornerRadius: self.cornerRadius).fill(Color.white).aspectRatio(self.myAspectRatio, contentMode: .fit)
-                RoundedRectangle(cornerRadius: self.cornerRadius).stroke(lineWidth: self.edgeLineWidth).aspectRatio(self.myAspectRatio, contentMode: .fit)
+                RoundedRectangle(cornerRadius: self.cornerRadius).fill(Color.white)
+                RoundedRectangle(cornerRadius: self.cornerRadius).stroke(lineWidth: self.edgeLineWidth)
                 Text(self.card.content)
             } else {
                 if !self.card.isMatched {
-                    RoundedRectangle(cornerRadius: self.cornerRadius).fill().aspectRatio(self.myAspectRatio, contentMode: .fit)
+                    RoundedRectangle(cornerRadius: self.cornerRadius).fill()
                 }
-                
             }
         }
         .font(Font.system(size: fontSize(for: size)))
@@ -52,7 +54,6 @@ struct CardView : View {
     // MARK: -Drawing Constants
     let cornerRadius: CGFloat = 10
     let edgeLineWidth: CGFloat = 3
-    let myAspectRatio: CGFloat = 0.67
     func fontSize(for size: CGSize)->CGFloat {
         return min(size.width, size.height)*0.75
     }

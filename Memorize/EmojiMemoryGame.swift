@@ -16,11 +16,8 @@ class EmojiMemoryGame: ObservableObject {
     
     // static func as used by initializer
     static func createMemoryGame() -> MemoryGame<String> {
-//        var emojis: Array<String> = ["👻","🎃","🕷","🙀","👹","🤪","🕸","😱","🤡","💀","😺","🚀","🦊","🍄","🌙"]
-        let theme: Theme = themeChoose()
+        let theme: Theme = newGame()
         let emojis: Array<String> = theme.emojis()
-//        emojis.shuffle()
-//        return MemoryGame<String>(numberOfPairsOfCards: Int.random(in: 2...5)) {pairIndex in
         return MemoryGame<String>(numberOfPairsOfCards: emojis.count) {pairIndex in
             return emojis[pairIndex]
         }
@@ -37,14 +34,15 @@ class EmojiMemoryGame: ObservableObject {
         model.choose(card:card)
     }
     
-    static func themeChoose()-> Theme {
-        let chosenTheme = Theme.summer
-        return chosenTheme
+    static func newGame()-> Theme {
+        let chosenTheme = Theme.allCases.randomElement()
+        return chosenTheme!
     }
 }
 
-//struct EmojiMemoryGame_Previews: PreviewProvider {
-//    static var previews: some View {
-//        /*@START_MENU_TOKEN@*/Text("Hello, World!")/*@END_MENU_TOKEN@*/
-//    }
-//}
+struct EmojiMemoryGame_Previews: PreviewProvider {
+    static var previews: some View {
+        /*@START_MENU_TOKEN@*/Text("Hello, World!")/*@END_MENU_TOKEN@*/
+    }
+}
+

@@ -13,7 +13,7 @@ import SwiftUI
 // and color for back of cards
 // in the game, *which* theme is to be shown is definied in the ViewModel for the game
 
-enum Theme {
+enum Theme: CaseIterable {
     case halloween
     case summer
     case winter

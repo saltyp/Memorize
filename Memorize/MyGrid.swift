@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-// have a Generic in mu variables means I specify it in the struct definition <T, U>
+// have a Generic in my variables means I specify it in the struct definition <T, U>
 struct MyGrid<Item, ItemView>: View where Item: Identifiable, ItemView: View {
     var items: [Item]
     var viewForItem: (Item) -> ItemView

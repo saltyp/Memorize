@@ -12,7 +12,7 @@ import SwiftUI
 
 class EmojiMemoryGame: ObservableObject {
     // add Property wrapper @Published around `model` so that will emit ObjectWillSend everytime model changes
-    @Published private var model: MemoryGame<String> = EmojiMemoryGame.createMemoryGame()
+    @Published private(set) var model: MemoryGame<String> = EmojiMemoryGame.createMemoryGame()
     
     // static func as used by initializer
     static func createMemoryGame() -> MemoryGame<String> {

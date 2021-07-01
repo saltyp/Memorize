@@ -8,19 +8,38 @@
 
 import SwiftUI
 
+//struct EmojiMemoryGameLayout: View {
+//
+//    var body: some View {
+//        let gamespace: EmojiMemorygameView
+//
+//        VStack (content: {
+//            Text("hello")
+//            RoundedRectangle(cornerRadius: 1.0)
+//            Spacer()
+//            gamespace
+//        })
+//        .padding()
+//    }
+//}
+
 struct EmojiMemorygameView: View {
     // property wrapper @ObservedObject is counterpart to @Published to redraw everytime ObservableObject changes [& is published]
     @ObservedObject var viewModel: EmojiMemoryGame
     
     var body: some View {
-        MyGrid(viewModel.cards) {acard in
-                CardView(card: acard).onTapGesture {
-                self.viewModel.choose(card: acard)
+        VStack {
+            
+            Spacer(minLength: 20)
+            MyGrid(viewModel.cards) {acard in
+                    CardView(card: acard).onTapGesture {
+                    self.viewModel.choose(card: acard)
+                    }
+                    .padding(self.intercardPadding)
                 }
-                .padding(self.intercardPadding) // padding of cards within grid ?
-            }
-            .padding() // spacing between content & grid frame
-            .foregroundColor(Color.orange)
+                .padding() // spacing between content & grid frame
+                .foregroundColor(Color.orange)
+        }
     }
     
     //MARK: -Drawing Constants

@@ -8,17 +8,18 @@
 
 import SwiftUI
 
+// the below would probably work if you changed the name of the file to EmojiMemoryGameLayout
 //struct EmojiMemoryGameLayout: View {
 //
-//    var body: some View {
-//        let gamespace: EmojiMemorygameView
+//    let gamespace: EmojiMemorygameView
 //
-//        VStack (content: {
+//    var body: some View {
+//        VStack {
 //            Text("hello")
 //            RoundedRectangle(cornerRadius: 1.0)
 //            Spacer()
 //            gamespace
-//        })
+//        }
 //        .padding()
 //    }
 //}
@@ -29,7 +30,9 @@ struct EmojiMemorygameView: View {
     
     var body: some View {
         VStack {
-            
+            Button("New Game", action: {
+                self.viewModel.newGame()
+            })
             Spacer(minLength: 20)
             MyGrid(viewModel.cards) {acard in
                     CardView(card: acard).onTapGesture {

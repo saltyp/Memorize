@@ -20,6 +20,7 @@
 		0D96C372267BA3A800FF6374 /* Array+Identifiable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D96C371267BA3A800FF6374 /* Array+Identifiable.swift */; };
 		0D96C374267BCD9F00FF6374 /* Array+Only.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D96C373267BCD9F00FF6374 /* Array+Only.swift */; };
 		0D96C376267E861900FF6374 /* Themes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D96C375267E861900FF6374 /* Themes.swift */; };
+		0D96C3A02694689B00FF6374 /* GameBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D96C39F2694689B00FF6374 /* GameBanner.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +39,7 @@
 		0D96C371267BA3A800FF6374 /* Array+Identifiable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array+Identifiable.swift"; sourceTree = "<group>"; };
 		0D96C373267BCD9F00FF6374 /* Array+Only.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array+Only.swift"; sourceTree = "<group>"; };
 		0D96C375267E861900FF6374 /* Themes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Themes.swift; sourceTree = "<group>"; };
+		0D96C39F2694689B00FF6374 /* GameBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameBanner.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,6 +77,7 @@
 				0D00A46E26668A9D008A69DA /* SceneDelegate.swift */,
 				0D96C375267E861900FF6374 /* Themes.swift */,
 				0D00A47026668A9D008A69DA /* EmojiMemorygameView.swift */,
+				0D96C39F2694689B00FF6374 /* GameBanner.swift */,
 				0D96C36D2677E2CC00FF6374 /* MyGrid.swift */,
 				0D96C371267BA3A800FF6374 /* Array+Identifiable.swift */,
 				0D96C36F2677ECF400FF6374 /* GridLayout.swift */,
@@ -177,6 +180,7 @@
 				0D96C372267BA3A800FF6374 /* Array+Identifiable.swift in Sources */,
 				0D96C3702677ECF500FF6374 /* GridLayout.swift in Sources */,
 				0D00A4832667BFF1008A69DA /* EmojiMemoryGame.swift in Sources */,
+				0D96C3A02694689B00FF6374 /* GameBanner.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

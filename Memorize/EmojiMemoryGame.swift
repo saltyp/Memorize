@@ -12,11 +12,19 @@ import SwiftUI
 
 class EmojiMemoryGame: ObservableObject {
     // add Property wrapper @Published around `model` so that will emit ObjectWillSend everytime model changes
-    @Published private(set) var model: MemoryGame<String> = EmojiMemoryGame.createMemoryGame()
+    private(set) var gameTheme: Theme
+    @Published private(set) var model: MemoryGame<String>
+    
+    // adding an init instead of default properties var gameTheme: Theme = EmojiMemoryGame.newTheme(),
+    // as you can't provide a default value for a stored property (model) that depends on another ivar (gameTheme).
+    init() {
+        self.gameTheme = EmojiMemoryGame.newTheme()
+        self.model = EmojiMemoryGame.createMemoryGame(theme: self.gameTheme)
+    }
     
     // static func as used by initializer (can't have an imethod if no instance exists yet)
-    static func createMemoryGame() -> MemoryGame<String> {
-        let theme: Theme = newTheme()
+    // OBS: since class method, can't access ivars
+    static func createMemoryGame(theme: Theme) -> MemoryGame<String> {
         let emojis: Array<String> = theme.emojis()
         return MemoryGame<String>(numberOfPairsOfCards: emojis.count) {pairIndex in
             return emojis[pairIndex]
@@ -44,6 +52,7 @@ class EmojiMemoryGame: ObservableObject {
      as then attempting to change an ivar in the context of a static scope
      */
     func newGame()-> () {
-        self.model = EmojiMemoryGame.createMemoryGame()
+        self.gameTheme = EmojiMemoryGame.newTheme()
+        self.model = EmojiMemoryGame.createMemoryGame(theme: self.gameTheme)
     }
 }

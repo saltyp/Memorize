@@ -30,9 +30,12 @@ struct EmojiMemorygameView: View {
     
     var body: some View {
         VStack {
-            Button("New Game", action: {
-                self.viewModel.newGame()
-            })
+            HStack {
+                Button("New Game", action: {
+                    self.viewModel.newGame()
+                })
+                Text(self.viewModel.gameTheme.name())
+            }
             Spacer(minLength: 20)
             MyGrid(viewModel.cards) {acard in
                     CardView(card: acard).onTapGesture {

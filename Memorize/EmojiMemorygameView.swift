@@ -24,7 +24,7 @@ struct EmojiMemorygameView: View {
                 Text("\(self.viewModel.gameTheme.name())-time!")
                 .padding()
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.blue))
-                Text("Score") //\(self.viewModel.score)")
+                Text("Score: \(self.viewModel.score)")
                 .padding()
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.blue))
             }

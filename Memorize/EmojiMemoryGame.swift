@@ -35,6 +35,9 @@ class EmojiMemoryGame: ObservableObject {
     var cards: Array<MemoryGame<String>.Card> {
         model.cards
     }
+    var score: Int {
+        model.score
+    }
     
     // MARK: - Intent(s)
     func choose(card: MemoryGame<String>.Card) {

@@ -8,22 +8,6 @@
 
 import SwiftUI
 
-// the below would probably work if you changed the name of the file to EmojiMemoryGameLayout
-//struct EmojiMemoryGameLayout: View {
-//
-//    let gamespace: EmojiMemorygameView
-//
-//    var body: some View {
-//        VStack {
-//            Text("hello")
-//            RoundedRectangle(cornerRadius: 1.0)
-//            Spacer()
-//            gamespace
-//        }
-//        .padding()
-//    }
-//}
-
 struct EmojiMemorygameView: View {
     // property wrapper @ObservedObject is counterpart to @Published to redraw everytime ObservableObject changes [& is published]
     @ObservedObject var viewModel: EmojiMemoryGame
@@ -31,10 +15,18 @@ struct EmojiMemorygameView: View {
     var body: some View {
         VStack {
             HStack {
-                Button("New Game", action: {
-                    self.viewModel.newGame()
-                })
-                Text(self.viewModel.gameTheme.name())
+                Button(
+                    action: {self.viewModel.newGame()},
+                    label: {Text("New Game")}
+                )
+                .padding()
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.blue))
+                Text("\(self.viewModel.gameTheme.name())-time!")
+                .padding()
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.blue))
+                Text("Score") //\(self.viewModel.score)")
+                .padding()
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.blue))
             }
             Spacer(minLength: 20)
             MyGrid(viewModel.cards) {acard in

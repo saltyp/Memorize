@@ -23,9 +23,9 @@ enum Theme: CaseIterable {
     
     func name()-> String {
         switch self {
-            case .halloween : return "halloween"
-            case .summer : return "summer"
-            case .winter : return "winter"
+            case .halloween : return "Halloween"
+            case .summer : return "Summer"
+            case .winter : return "Winter"
 //            case .sailing : return "sailing"
 //            case .sports : return "sports"
 //            case .music : return "music"

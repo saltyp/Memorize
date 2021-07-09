@@ -20,7 +20,6 @@ struct MemoryGame<CardContent> where CardContent: Equatable{
         }
     }
     var score: Int
-    var previouslySeen: Set<Int>
     
     // L3 : variables into functions are passed-by-value & so can't change property;
     // need to let Swift know that func changing struct with `mutating`
@@ -36,16 +35,13 @@ struct MemoryGame<CardContent> where CardContent: Equatable{
                     cards[chosenIndex].isMatched = true
                     cards[potentialMatchIndex].isMatched = true
                     score += 2
-                    print("Score updated : (match) : \(score)")
+                    print("Extra 2 points : (match) : \(score)")
                 } else {
                     // penalize if unmatched card has previously been seen
-                    if previouslySeen.contains(potentialMatchIndex) || previouslySeen.contains(cards[chosenIndex].id){
-                        score -= 1
-                        print("Score updated : (previously seen) : \(score)")
-                    } else {
-                        previouslySeen.insert(potentialMatchIndex)
-                        previouslySeen.insert(cards[chosenIndex].id)
-                    }
+                    score += (cards[chosenIndex].previouslySeen == true ? -1 : 0)
+                    score += (cards[potentialMatchIndex].previouslySeen == true ? -1 : 0)
+                    cards[chosenIndex].previouslySeen = true
+                    cards[potentialMatchIndex].previouslySeen = true
                 }
                 // , regardless if matched or not, set new card to be a faceUp card
                 self.cards[chosenIndex].isFaceUp = true
@@ -64,7 +60,6 @@ struct MemoryGame<CardContent> where CardContent: Equatable{
         }
         cards.shuffle()
         score = 0
-        previouslySeen = []
     }
     
     struct Card: Identifiable { //including Indentifiable protocol
@@ -72,5 +67,6 @@ struct MemoryGame<CardContent> where CardContent: Equatable{
         var isMatched: Bool = false
         var content: CardContent
         var id: Int //to ensure identifiability
+        var previouslySeen: Bool = false
     }
 }

@@ -22,6 +22,7 @@
 		0D96C376267E861900FF6374 /* Themes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D96C375267E861900FF6374 /* Themes.swift */; };
 		0D96C3A02694689B00FF6374 /* GameBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D96C39F2694689B00FF6374 /* GameBanner.swift */; };
 		0DB500EC269AE66300FC2AB9 /* Pie.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DB500EB269AE66300FC2AB9 /* Pie.swift */; };
+		0DB500EE269AF5DF00FC2AB9 /* Cardify.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DB500ED269AF5DE00FC2AB9 /* Cardify.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -42,6 +43,7 @@
 		0D96C375267E861900FF6374 /* Themes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Themes.swift; sourceTree = "<group>"; };
 		0D96C39F2694689B00FF6374 /* GameBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameBanner.swift; sourceTree = "<group>"; };
 		0DB500EB269AE66300FC2AB9 /* Pie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pie.swift; sourceTree = "<group>"; };
+		0DB500ED269AF5DE00FC2AB9 /* Cardify.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cardify.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,6 +88,7 @@
 				0D96C36F2677ECF400FF6374 /* GridLayout.swift */,
 				0D00A4802667BCCD008A69DA /* MemoryGame.swift */,
 				0D00A4822667BFF1008A69DA /* EmojiMemoryGame.swift */,
+				0DB500ED269AF5DE00FC2AB9 /* Cardify.swift */,
 				0D00A47226668A9E008A69DA /* Assets.xcassets */,
 				0D00A47726668A9E008A69DA /* LaunchScreen.storyboard */,
 				0D00A47A26668A9E008A69DA /* Info.plist */,
@@ -179,6 +182,7 @@
 				0D96C376267E861900FF6374 /* Themes.swift in Sources */,
 				0D96C374267BCD9F00FF6374 /* Array+Only.swift in Sources */,
 				0D96C36E2677E2CC00FF6374 /* MyGrid.swift in Sources */,
+				0DB500EE269AF5DF00FC2AB9 /* Cardify.swift in Sources */,
 				0DB500EC269AE66300FC2AB9 /* Pie.swift in Sources */,
 				0D00A47126668A9D008A69DA /* EmojiMemorygameView.swift in Sources */,
 				0D96C372267BA3A800FF6374 /* Array+Identifiable.swift in Sources */,

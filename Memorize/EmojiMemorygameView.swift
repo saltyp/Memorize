@@ -53,26 +53,19 @@ struct CardView : View {
         }
     }
     
+    @ViewBuilder // turns the below into a list of views, in this case either a ZStack or an empty list 
     private func body(for size: CGSize) -> some View {
-        ZStack {
-            if self.card.isFaceUp {
-                RoundedRectangle(cornerRadius: self.cornerRadius).fill(Color.white)
-                RoundedRectangle(cornerRadius: self.cornerRadius).stroke(lineWidth: self.edgeLineWidth)
-//                Circle().padding(5).opacity(0.4)
-                Pie(startAngle: Angle.degrees(0-90), endAngle: Angle.degrees(110-90), clockwise: true).padding(5).opacity(0.4)
-                Text(self.card.content)
-            } else {
-                if !self.card.isMatched {
-                    RoundedRectangle(cornerRadius: self.cornerRadius).fill()
-                }
+        if card.isFaceUp || !card.isMatched {
+            ZStack {
+                    Pie(startAngle: Angle.degrees(0-90), endAngle: Angle.degrees(110-90), clockwise: true).padding(5).opacity(0.4)
+                    Text(self.card.content)
+            .font(Font.system(size: fontSize(for: size)))
             }
+            .cardify(isFaceUp: card.isFaceUp)
         }
-        .font(Font.system(size: fontSize(for: size)))
     }
     
     // MARK: -Drawing Constants
-    private let cornerRadius: CGFloat = 10
-    private let edgeLineWidth: CGFloat = 3
     private func fontSize(for size: CGSize)->CGFloat {
         return min(size.width, size.height)*0.75
     }

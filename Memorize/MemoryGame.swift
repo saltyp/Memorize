@@ -9,8 +9,8 @@
 import Foundation
 
 struct MemoryGame<CardContent> where CardContent: Equatable{
-    var cards: Array<Card>
-    var indexOfTheOneAndOnlyFaceUpCard: Int? {
+    private(set) var cards: Array<Card>
+    private var indexOfTheOneAndOnlyFaceUpCard: Int? {
         get { return cards.indices.filter { cards[$0].isFaceUp }.only
         }
         set {
@@ -19,7 +19,7 @@ struct MemoryGame<CardContent> where CardContent: Equatable{
             }
         }
     }
-    var score: Int
+    private(set) var score: Int
     
     // L3 : variables into functions are passed-by-value & so can't change property;
     // need to let Swift know that func changing struct with `mutating`

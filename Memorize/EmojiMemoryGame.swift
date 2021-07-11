@@ -24,7 +24,8 @@ class EmojiMemoryGame: ObservableObject {
     
     // static func as used by initializer (can't have an imethod if no instance exists yet)
     // OBS: since class method, can't access ivars
-    static func createMemoryGame(theme: Theme) -> MemoryGame<String> {
+    // private since the view model creates the model
+    private static func createMemoryGame(theme: Theme) -> MemoryGame<String> {
         let emojis: Array<String> = theme.emojis()
         return MemoryGame<String>(numberOfPairsOfCards: emojis.count) {pairIndex in
             return emojis[pairIndex]

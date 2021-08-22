@@ -34,7 +34,7 @@ struct EmojiMemorygameView: View {
             Spacer(minLength: 20)
             MyGrid(viewModel.cards) {acard in
                 CardView(card: acard).onTapGesture {
-                    withAnimation(Animation.linear(duration: 2)) {
+                    withAnimation(Animation.linear(duration: 1)) {
                         self.viewModel.choose(card: acard)
                     }
                 }
@@ -65,9 +65,9 @@ struct CardView : View {
                     Pie(startAngle: Angle.degrees(0-90), endAngle: Angle.degrees(110-90), clockwise: true).padding(5).opacity(0.4)
                     Text(self.card.content)
                         .font(Font.system(size: fontSize(for: size)))
-                        .rotationEffect(Angle.degrees(card.isMatched ? 180 : 0))
+                        .rotationEffect(Angle.degrees(card.isMatched ? 360 : 0))
                         .animation(
-                            card.isMatched ? Animation.linear(duration: 1).repeatForever(autoreverses: false) : Animation.default)
+                            card.isMatched ? Animation.linear(duration: 1).repeatForever(autoreverses: false) : .default)
             }
             .cardify(isFaceUp: card.isFaceUp)
             .transition(.scale)

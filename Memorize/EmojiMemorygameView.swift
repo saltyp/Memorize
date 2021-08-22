@@ -17,7 +17,7 @@ struct EmojiMemorygameView: View {
             HStack {
                 Button(
                     action: {
-                        withAnimation(.easeInOut(duration: 2)) {
+                        withAnimation(.easeInOut(duration: newGameDuration)) {
                             self.viewModel.newGame()
                         }
                     }, label: {Text("New Game")}
@@ -34,7 +34,7 @@ struct EmojiMemorygameView: View {
             Spacer(minLength: 20)
             MyGrid(viewModel.cards) {acard in
                 CardView(card: acard).onTapGesture {
-                    withAnimation(Animation.linear(duration: 1)) {
+                    withAnimation(Animation.linear(duration: cardFlipDuration)) {
                         self.viewModel.choose(card: acard)
                     }
                 }
@@ -47,6 +47,8 @@ struct EmojiMemorygameView: View {
     
     //MARK: -Drawing Constants
     let intercardPadding: CGFloat = 7.0
+    let cardFlipDuration: Double = 0.75
+    let newGameDuration: Double = 2.0
 }
 
 
@@ -58,16 +60,37 @@ struct CardView : View {
         }
     }
     
+    // [temporary] State wrapper to animate the pie
+    @State private var animatedBonusRemaining: Double = 0
+    
+    // helper function to sync up animation of pie
+    private func startBonusTimeAnimation() {
+        animatedBonusRemaining = card.bonusRemaining
+        withAnimation(.linear(duration: card.bonusTimeRemaining)) {
+            animatedBonusRemaining = 0
+        }
+    }
+    
     @ViewBuilder // turns the below into a list of views, in this case either a ZStack or an empty list 
     private func body(for size: CGSize) -> some View {
         if card.isFaceUp || !card.isMatched {
             ZStack {
-                    Pie(startAngle: Angle.degrees(0-90), endAngle: Angle.degrees(110-90), clockwise: true).padding(5).opacity(0.4)
-                    Text(self.card.content)
-                        .font(Font.system(size: fontSize(for: size)))
-                        .rotationEffect(Angle.degrees(card.isMatched ? 360 : 0))
-                        .animation(
-                            card.isMatched ? Animation.linear(duration: 1).repeatForever(autoreverses: false) : .default)
+                Group {
+                    if card.isConsumingBonusTime {
+                        Pie(startAngle: Angle.degrees(0-90), endAngle: Angle.degrees(-animatedBonusRemaining*360-90), clockwise: true)
+                            .onAppear { self.startBonusTimeAnimation() }
+                    } else {
+                        Pie(startAngle: Angle.degrees(0-90), endAngle: Angle.degrees(-card.bonusRemaining*360-90), clockwise: true)
+                    }
+                }
+                .padding(5).opacity(0.4)
+                
+                
+                Text(self.card.content)
+                    .font(Font.system(size: fontSize(for: size)))
+                    .rotationEffect(Angle.degrees(card.isMatched ? 360 : 0))
+                    .animation(
+                        card.isMatched ? Animation.linear(duration: 1).repeatForever(autoreverses: false) : .default)
             }
             .cardify(isFaceUp: card.isFaceUp)
             .transition(.scale)

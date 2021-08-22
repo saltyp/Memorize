@@ -15,6 +15,23 @@ struct Pie:Shape {
     var endAngle: Angle
     var clockwise: Bool = false
     
+    // animate both sides of the pie
+//    var animatableData: AnimatablePair<Double,Double> {
+//        get {
+//            AnimatablePair(startAngle.radians, endAngle.radians)
+//        }
+//        set {
+//            startAngle = Angle.radians(newValue.first)
+//            endAngle = Angle.radians(newValue.second)
+//        }
+//    }
+    
+    // just animate one side of the pie
+    var animatableData: Double {
+        get { endAngle.radians }
+        set { endAngle = Angle.radians(newValue) }
+    }
+    
     // start at center of given rectangle, move up and around according to startAngle & endAngle
     func path(in rect: CGRect) -> Path {
         let center = CGPoint(x: rect.midX, y: rect.midY)

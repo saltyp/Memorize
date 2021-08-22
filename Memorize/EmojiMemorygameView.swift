@@ -16,8 +16,11 @@ struct EmojiMemorygameView: View {
         VStack {
             HStack {
                 Button(
-                    action: {self.viewModel.newGame()},
-                    label: {Text("New Game")}
+                    action: {
+                        withAnimation(.easeInOut(duration: 2)) {
+                            self.viewModel.newGame()
+                        }
+                    }, label: {Text("New Game")}
                 )
                 .padding()
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.blue))
@@ -30,13 +33,15 @@ struct EmojiMemorygameView: View {
             }
             Spacer(minLength: 20)
             MyGrid(viewModel.cards) {acard in
-                    CardView(card: acard).onTapGesture {
-                    self.viewModel.choose(card: acard)
+                CardView(card: acard).onTapGesture {
+                    withAnimation(Animation.linear(duration: 2)) {
+                        self.viewModel.choose(card: acard)
                     }
-                    .padding(self.intercardPadding)
                 }
-                .padding() // spacing between content & grid frame
-                .foregroundColor(Color.orange)
+                .padding(self.intercardPadding)
+            }
+            .padding() // spacing between content & grid frame
+            .foregroundColor(Color.orange)
         }
     }
     
@@ -59,9 +64,13 @@ struct CardView : View {
             ZStack {
                     Pie(startAngle: Angle.degrees(0-90), endAngle: Angle.degrees(110-90), clockwise: true).padding(5).opacity(0.4)
                     Text(self.card.content)
-            .font(Font.system(size: fontSize(for: size)))
+                        .font(Font.system(size: fontSize(for: size)))
+                        .rotationEffect(Angle.degrees(card.isMatched ? 180 : 0))
+                        .animation(
+                            card.isMatched ? Animation.linear(duration: 1).repeatForever(autoreverses: false) : Animation.default)
             }
             .cardify(isFaceUp: card.isFaceUp)
+            .transition(.scale)
         }
     }
     
